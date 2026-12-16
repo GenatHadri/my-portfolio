@@ -20,6 +20,30 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Performance
+
+Lighthouse (PageSpeed Insights, mobile, Slow 4G, Moto G Power), Dec 16, 2026:
+
+| Metric      | Before | After  |
+| ----------- | ------ | ------ |
+| Performance | 79     | 100    |
+| LCP         | 4.7 s  | 0.9 s  |
+| Speed Index | 3.7 s  | 1.6 s  |
+| TBT         | 200 ms | 50 ms  |
+| FCP         | 0.9 s  | 0.9 s  |
+| CLS         | 0      | 0.01   |
+
+Accessibility, Best Practices and SEO: 100 both before and after.
+
+What changed:
+
+- **Server-rendered the homepage.** It was loaded with `dynamic(..., { ssr: false })`, so the HTML was empty until JS loaded. This was most of the LCP cost.
+- **Hero text no longer fades in from `opacity: 0`**, so the LCP element paints immediately (it still slides up).
+- **Inlined CSS** with `experimental.inlineCss`, removing the render-blocking stylesheet request.
+- **Google Analytics loads with `lazyOnload`**, keeping it off the critical path.
+
+Re-test: [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https://genathadri.com/)
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
