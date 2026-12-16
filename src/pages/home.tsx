@@ -474,8 +474,8 @@ function Experience() {
     },
     {
       role: "Freelance Frontend Developer",
-      company: "Freelance",
-      period: "2022 - 2024",
+      company: "Freelance · Contract",
+      period: "2024",
       description:
         "Built and delivered modern React-based applications for international clients, including a market network project in Sweden. Designed and implemented key features for an admin dashboard, ensuring seamless functionality tailored to client requirements. Collaborated closely with stakeholders throughout the development process. Contributed to data-driven platforms by enabling real-time data delivery, supporting enterprise resource planning (ERP) systems, and helping businesses optimize operations and decision-making.",
     },
@@ -489,7 +489,7 @@ function Experience() {
     {
       role: "Full Stack Developer",
       company: "PBC",
-      period: "2021 - 2021",
+      period: "2021",
       description:
         "Worked as a Full Stack Intern, gaining hands-on experience with JavaScript and modern web technologies. Contributed to both frontend and backend development tasks while building a strong foundation in full stack application development.",
     },
