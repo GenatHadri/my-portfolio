@@ -16,12 +16,12 @@ export const GoogleAnalyticsGA4 = () => {
     <>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
 
       <Script
         id="gtag-init"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{ __html: gtagScript }}
       />
     </>

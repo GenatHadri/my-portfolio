@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
@@ -69,7 +71,7 @@ function Nav() {
       setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -207,8 +209,8 @@ function Hero() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 max-w-4xl"
         >
@@ -217,8 +219,8 @@ function Hero() {
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 font-light leading-relaxed"
         >
@@ -472,8 +474,8 @@ function Experience() {
     },
     {
       role: "Freelance Frontend Developer",
-      company: "Freelance",
-      period: "2022 - 2024",
+      company: "Freelance · Contract",
+      period: "2024",
       description:
         "Built and delivered modern React-based applications for international clients, including a market network project in Sweden. Designed and implemented key features for an admin dashboard, ensuring seamless functionality tailored to client requirements. Collaborated closely with stakeholders throughout the development process. Contributed to data-driven platforms by enabling real-time data delivery, supporting enterprise resource planning (ERP) systems, and helping businesses optimize operations and decision-making.",
     },
@@ -487,7 +489,7 @@ function Experience() {
     {
       role: "Full Stack Developer",
       company: "PBC",
-      period: "2021 - 2021",
+      period: "2021",
       description:
         "Worked as a Full Stack Intern, gaining hands-on experience with JavaScript and modern web technologies. Contributed to both frontend and backend development tasks while building a strong foundation in full stack application development.",
     },
